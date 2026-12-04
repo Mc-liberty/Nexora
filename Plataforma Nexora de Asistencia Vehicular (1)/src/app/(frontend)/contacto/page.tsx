@@ -1,0 +1,2 @@
+import { InfoPage } from '@/components/InfoPage'
+export default function ContactPage(){return <InfoPage eyebrow="Soporte" title="Contacto"><p>Para dudas sobre la plataforma puedes utilizar el correo ficticio de soporte del prototipo.</p><a href="mailto:soporte@nexora.example" className="w-fit rounded-xl bg-[#1557ff] px-5 py-3 font-bold text-white">Escribir a soporte</a><p>Para una emergencia vehicular o médica utiliza los números oficiales disponibles en tu localidad.</p></InfoPage>}

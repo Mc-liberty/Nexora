@@ -1,0 +1,11 @@
+import Link from 'next/link'
+import { Brand } from '@/components/Brand'
+
+const entities = [
+  ['USUARIOS','Cuenta, rol y estado'],['VEHÍCULOS','Propiedad y características'],['CONSULTAS','Fecha, categoría y resultado'],['RESPUESTAS','Texto histórico mostrado'],
+  ['CATEGORÍAS','Clasificación de fallas'],['PREGUNTAS','Flujo predefinido'],['RESULTADOS','Causas posibles y seguridad'],['TALLERES','Ubicación y fuente del dato'],
+  ['COSTOS','Rangos de referencia'],['CONTACTOS','Ayuda de confianza'],
+]
+export default function DataModelPage() {
+  return <main className="min-h-screen bg-[#f4f7fb] p-5 md:p-10"><div className="mx-auto max-w-7xl"><div className="flex items-center justify-between"><Brand/><Link href="/app" className="rounded-xl bg-[#1557ff] px-5 py-3 text-sm font-bold text-white">Volver al prototipo</Link></div><div className="mt-14"><p className="text-xs font-black uppercase tracking-[.2em] text-[#1557ff]">Arquitectura Payload CMS</p><h1 className="mt-2 text-4xl font-black tracking-tight text-[#071b55]">Esquema visual de entidades</h1><p className="mt-3 max-w-2xl text-slate-500">Las relaciones protegen la propiedad de los datos del usuario y permiten que el contenido operativo sea administrado por NEXORA.</p></div><div className="relative mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{entities.map(([name,desc],i)=><article key={name} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-start justify-between"><span className="grid size-9 place-items-center rounded-lg bg-[#edf3ff] text-xs font-black text-[#1557ff]">{String(i+1).padStart(2,'0')}</span><span className="rounded-full bg-emerald-50 px-2 py-1 text-[10px] font-black text-emerald-700">PERSISTENTE</span></div><h2 className="mt-5 font-black text-[#071b55]">{name}</h2><p className="mt-2 text-sm text-slate-500">{desc}</p><div className="mt-5 h-px bg-slate-100"/><p className="mt-3 text-xs font-bold text-slate-400">{['1 → N','N → 1','Relación protegida'][i%3]}</p></article>)}</div><div className="mt-8 rounded-2xl bg-[#071b55] p-6 text-sm text-blue-100"><b className="text-white">Regla de integridad:</b> cada opción dirige a una siguiente pregunta o a un resultado; las consultas conservan el texto mostrado para que el historial no cambie si un administrador edita el flujo posteriormente.</div></div></main>
+}
